@@ -320,6 +320,38 @@ h1 span { color: var(--mint); }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.result-banner {
+  display: none;
+  width: 250px;
+  margin: 6px auto 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(119, 249, 212, .32);
+  border-radius: 12px;
+  background: rgba(8, 13, 24, .92);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .36), 0 0 24px rgba(119, 249, 212, .08);
+  animation: deal .28s ease-out both;
+}
+
+.result-banner.show { display: block; }
+.result-banner.dealer { border-color: rgba(201, 54, 86, .58); }
+.result-banner.dealer strong { color: #ff9aaa; }
+.result-banner.player { border-color: rgba(119, 249, 212, .72); }
+.result-banner.player strong { color: var(--mint); }
+.result-banner.push { border-color: rgba(255, 198, 109, .58); }
+.result-banner.push strong { color: var(--gold); }
+.result-banner small {
+  display: block;
+  margin-bottom: 3px;
+  color: #73949b;
+  font: 700 9px "Space Mono", monospace;
+  letter-spacing: .18em;
+}
+.result-banner strong {
+  display: block;
+  font: 800 15px "Space Mono", monospace;
+  line-height: 1.25;
+}
+
 @media (max-width: 700px) {
   .game-shell { width: calc(100% - 16px); grid-template-rows: auto 520px auto; }
   .topbar { min-height: 64px; }

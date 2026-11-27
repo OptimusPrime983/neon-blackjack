@@ -14,6 +14,8 @@ const els = {
   dealerScore: document.querySelector('#dealer-score'),
   playerScore: document.querySelector('#player-score'),
   status: document.querySelector('#status'),
+  resultBanner: document.querySelector('#result-banner'),
+  resultText: document.querySelector('#result-text'),
   deal: document.querySelector('#deal'),
   hit: document.querySelector('#hit'),
   stand: document.querySelector('#stand'),
@@ -125,6 +127,8 @@ function deal() {
   dealer = [deck.pop(), deck.pop()];
   phase = 'player';
   els.status.textContent = 'YOUR MOVE';
+  els.resultBanner.className = 'result-banner';
+  els.resultText.textContent = '—';
   render();
   setControls();
 
@@ -203,14 +207,18 @@ function finish(playerWin) {
 }
 
 function finishResult(result, playerWin) {
-  els.status.textContent = result;
+  els.status.textContent = 'ROUND COMPLETE';
+  els.resultText.textContent = result;
+  els.resultBanner.className = 'result-banner show ' + (result.includes('PUSH') ? 'push' : (result.includes('YOU WIN') || result.includes('BLACKJACK')) ? 'player' : 'dealer');
   phase = 'finished';
   bet = 0;
   render();
   setControls();
+  toast(result);
   if (bankroll <= 0) {
     els.status.textContent = 'OUT OF CHIPS';
-    toast('Reset the table to play again');
+    els.resultText.textContent = 'RESET TO PLAY AGAIN';
+    els.resultBanner.className = 'result-banner show dealer';
   }
 }
 
@@ -222,6 +230,8 @@ function newRound() {
   bet = 0;
   phase = 'betting';
   els.status.textContent = 'PLACE YOUR BET';
+  els.resultBanner.className = 'result-banner';
+  els.resultText.textContent = '—';
   render();
   setControls();
 }
