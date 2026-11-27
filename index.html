@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <title>Neon Blackjack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NIGHT TABLE · 01</p>
+        <h1>NEON <span>BLACKJACK</span></h1>
+      </div>
+      <div class="bankroll" aria-label="Player bankroll">
+        <small>BANK</small>
+        <strong id="bankroll">$1,000</strong>
+      </div>
+    </header>
+
+    <section class="table" aria-label="Blackjack table">
+      <div class="table-glow"></div>
+
+      <div class="hand dealer-hand">
+        <div class="hand-heading">
+          <span>DEALER</span>
+          <strong id="dealer-score">—</strong>
+        </div>
+        <div id="dealer-cards" class="cards"></div>
+      </div>
+
+      <div class="table-center">
+        <div id="status" class="status">PLACE YOUR BET</div>
+        <div id="deck" class="deck" aria-label="Deck"></div>
+      </div>
+
+      <div class="hand player-hand">
+        <div class="hand-heading">
+          <span>YOUR HAND</span>
+          <strong id="player-score">—</strong>
+        </div>
+        <div id="player-cards" class="cards"></div>
+      </div>
+
+      <div class="betting-zone">
+        <button class="chip chip-10" data-bet="10" aria-label="Bet 10 dollars">10</button>
+        <button class="chip chip-25" data-bet="25" aria-label="Bet 25 dollars">25</button>
+        <button class="chip chip-50" data-bet="50" aria-label="Bet 50 dollars">50</button>
+        <button class="chip chip-100" data-bet="100" aria-label="Bet 100 dollars">100</button>
+      </div>
+
+      <div id="bet-display" class="bet-display"><small>BET</small><strong>$0</strong></div>
+    </section>
+
+    <footer class="controls">
+      <button id="clear-bet" class="control secondary">Clear Bet</button>
+      <button id="deal" class="control deal">Deal</button>
+      <button id="hit" class="control" disabled><span>HIT</span><kbd>H</kbd></button>
+      <button id="stand" class="control" disabled><span>STAND</span><kbd>S</kbd></button>
+      <button id="new-round" class="control secondary" disabled>New Round</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
